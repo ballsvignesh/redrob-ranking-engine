@@ -39,3 +39,17 @@ This engine is designed to run locally with minimal dependencies.
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
+
+
+**
+├── data/
+│   └── candidates.jsonl         # Data fuel (Excluded from repo)
+├── src/
+│   ├── __init__.py
+│   ├── ingestion.py             # Generator & Pydantic validation
+│   ├── filters.py               # Universal honeypot/decoy logic
+│   └── scorer.py                # Trust-weighted math engine
+├── main.py                      # Master pipeline orchestrator
+├── submission_metadata.yaml     # Environment & compute specs
+├── requirements.txt             # Pydantic & standard libs
+└── team_submission.csv          # Final validated output
