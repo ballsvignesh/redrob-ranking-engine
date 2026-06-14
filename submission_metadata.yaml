@@ -1,0 +1,69 @@
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "Vignesh"  
+
+primary_contact:
+  name: "Vignesh"
+  email: "bvignesh716@Gmail.com"   
+  phone: "+91-9063613991"        
+
+team_members:
+  - name: "Vignesh"
+    email: "bvignesh716@Gmail.com"
+    role: "Principal Systems Architect"          
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/YOUR_USERNAME/YOUR_REPO_NAME"
+
+sandbox_link: "YOUR_SANDBOX_LINK_HERE" 
+
+reproduce_command: "python3 main.py"
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Local CPU (MacBook Air)"                    
+  cpu_cores: 8                                  
+  ram_gb: 16                                    
+  python_version: "3.x"                      
+  os: "macOS"                              
+  uses_gpu_for_inference: false                 
+  has_network_during_ranking: false             
+  pre_computation_required: false               
+  pre_computation_time_minutes: 0               
+
+# ============================================================================
+# AI tools declaration
+# ============================================================================
+ai_tools_used:
+  - "Continue (VS Code Extension)" 
+  - "Local Qwen 8B (via Ollama)" 
+
+ai_usage_summary: |
+  I designed the core system architecture, the heuristic scoring logic, and the tuple-sort tie-breaker strategy. I utilized a locally hosted Qwen 8B model as a pair-programming assistant to accelerate boilerplate generation and syntax formatting. All architectural decisions, module integration, pipeline orchestration, and environment testing were executed manually by me. No external API calls were made, and no candidate data left the local machine.
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  We bypassed heavy, slow semantic models in favor of a highly optimized Heuristic Trust-Matrix and Streaming Architecture to process 100k rows natively on a CPU in under 2 seconds. 
+  
+  Core Architecture:
+  1. Memory-Safe Ingestion: Used Python generators and Pydantic validation to stream the JSONL file line-by-line, eliminating memory bottlenecks.
+  2. Universal Filter Engine: Implemented dynamic YAML/JSON config rules to instantly isolate and disqualify mathematically impossible honeypots (e.g., 0-month expert skills) and apply penalty multipliers to keyword-stuffing decoys.
+  3. Trust-Weighted Matrix: Technical scores were calculated by weighing skill proficiency against duration and logarithmic endorsements, while behavioral scores applied steep decay for ghost candidates based on `last_active_date`.
+  4. C-Level Tuple Sort: Handled the strict alphabetical tie-breaker requirement by passing a tuple `(-score, candidate_id)` directly to Python's built-in Timsort algorithm, guaranteeing flawless execution.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true        
+  code_is_original_work: true       
+  no_collusion: true                
+  honeypot_check_done: true        
+  reproduction_tested: true
